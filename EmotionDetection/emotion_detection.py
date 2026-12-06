@@ -39,3 +39,15 @@ def emotion_detector(text_to_analyze):
                  "sadness": scores["sadness"],
                  "dominant_emotion": dominant_emotion,
         }
+    # If the response status code is 400, extract the label and score from the response
+    elif response.status_code == 400:
+        # Parse the response from the API
+ 
+        return {
+                 "anger": None,
+                 "disgust": None,
+                 "fear": None,
+                 "joy": None,
+                 "sadness": None,
+                 "dominant_emotion": None,
+        }
