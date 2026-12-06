@@ -2,7 +2,6 @@
     analysis to be executed over the Flask channel and deployed on
     localhost:5000.
 '''
-import json
 # Import Flask, render_template, request from the flask pramework package :
 from flask import Flask, render_template, request
 # Import the emotion_dector function from the package created:
@@ -26,7 +25,6 @@ def sent_analyzer():
      # Retrieve the text to analyze from the request arguments
     text_to_analyze = request.args.get('textToAnalyze')
     # Pass the text to the sentiment_analyzer function and store the response
-    response = emotion_detector(text_to_analyze)
     # Extract the label and score from the response
     # Parse the response from the API
     formatted_response = emotion_detector(text_to_analyze)
