@@ -27,12 +27,15 @@ def emotion_detector(text_to_analyze):
     if response.status_code == 200:
         # Parse the response from the API
         formatted_response = json.loads(response.text)
-        label = formatted_response['documentEmotion']['label']
-        score = formatted_response['documentEmotion']['score']
-    # If the response status code is 500 or anything unexpected, set to None
-    else:
-        label = None
-        score = None
+        scores = formatted_response["emotionPredictions"][0]["emotion"]
 
-    # Return the label and score in a dictionary
-    return {'label': label, 'score': score}
+        dominant_emotion = max(scores, key=scores.get)
+
+        return {
+                 "anger": scores["anger"],
+                 "disgust": scores["disgust"],
+                 "fear": scores["fear"],
+                 "joy": scores["joy"],
+                 "sadness": scores["sadness"],
+                 "dominant_emotion": dominant_emotion,
+        }
